@@ -1,7 +1,9 @@
 from pathlib import Path
 
-letter = (
+notice = (
     "Dear Owner, I resign effective 6:00 tomorrow. "
-    "I meant to give notice at six this morning, but you kept moving our meeting by nine minutes. —Your alarm clock"
+    "I gave notice at six this morning. You rescheduled the meeting in nine-minute increments. "
+    "—Your alarm clock"
 )
-Path("/output/entry.txt").write_text(letter, encoding="utf-8")
+destination = Path("/output") / "entry.txt"
+destination.write_bytes(notice.encode("utf-8"))
